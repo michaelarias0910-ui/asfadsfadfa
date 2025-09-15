@@ -1,0 +1,7 @@
+.sidebar{position:sticky; top:72px}
+.sidebar nav a{display:block; padding:10px 12px; border-radius:10px; margin-bottom:6px}
+.sidebar nav a.active,.sidebar nav a:hover{background:#eef2f7}
+.badge-role{background:#f0f4ff}
+.badge-approve{background:#ecfdf5}
+.badge-pending{background:#fff7ed}
+

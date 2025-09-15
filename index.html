@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEase | Home</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="icon" href="images/logo.png" />
+</head>
+<body data-page="home">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="hero">
+      <img src="images/hero-banner.jpg" alt="Hero Banner" />
+      <div class="hero-text">
+        <h1>Everything you love, in one cart.</h1>
+        <p>Trusted sellers • Fast delivery • Safe payments</p>
+        <a href="pages/shop/products.html" class="btn btn-primary">Shop Now</a>
+      </div>
+    </section>
+
+    <section class="highlights">
+      <div class="highlight">
+        <h3>Featured Businesses</h3>
+        <p>Discover verified stores with great ratings.</p>
+      </div>
+      <div class="highlight">
+        <h3>Hot Deals</h3>
+        <p>Daily discounts you can’t miss.</p>
+      </div>
+      <div class="highlight">
+        <h3>Secure Checkout</h3>
+        <p>GCash, Maya, PayPal, and COD supported.</p>
+      </div>
+    </section>
+
+    <section class="featured" id="featured-products">
+      <div class="section-head">
+        <h2>Featured Products</h2>
+        <a class="link" href="pages/shop/products.html">See All</a>
+      </div>
+      <div class="products-grid" id="featuredGrid"></div>
+    </section>
+
+    <section class="business-cta">
+      <div class="business-cta__content">
+        <h2>Own a business? Start selling today.</h2>
+        <p>Apply for a seller account and get verified by admin.</p>
+        <a href="pages/business/business-registration.html" class="btn">Apply as Business</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // Load some featured products on home
+    document.addEventListener('DOMContentLoaded', async () => {
+      const list = await window.DataAPI.getProducts();
+      const grid = document.getElementById('featuredGrid');
+      grid.innerHTML = list.slice(0, 8).map(p => window.UI.productCard(p)).join('');
+    });
+  </script>
+</body>
+</html>
